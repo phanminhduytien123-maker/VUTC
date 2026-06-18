@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>RTK Manual Flight Course</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="logo-area">
+        <div class="logo-box" id="logoBox">
+          <span>LOGO</span>
+          <!-- Sau này thay bằng ảnh logo -->
+          <!-- <img src="images/logo.png" alt="Logo" class="logo-img" /> -->
+        </div>
+      </div>
+
+      <div class="title-area">
+        <h1>PHẦN MỀM GIÁM SÁT SÁT HẠCH</h1>
+      </div>
+
+      <!-- Cụm nút chính đưa ra giữa -->
+      <div class="top-center-actions">
+        <button id="btnStart">Start</button>
+        <button id="btnFinish">Finish</button>
+        <button id="btnReset">Reset</button>
+      </div>
+
+      <!-- Đổi chỗ: đưa Import/Export lên trên -->
+      <div class="top-right-actions">
+        <button id="btnImportParticipants">Import Excel</button>
+        <button id="btnExportSession">Export Session</button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main-layout">
+      <!-- KHUNG BẢN ĐỒ LỚN -->
+      <section class="course-panel">
+        <div class="course-frame">
+          <!-- TELEMETRY BÊN TRÁI -->
+          <aside class="inside-panel telemetry-panel">
+            <h3>Telemetry</h3>
+
+            <div class="telemetry-row">
+              <span>X</span>
+              <strong id="telemetryX">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Y</span>
+              <strong id="telemetryY">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Altitude</span>
+              <strong id="telemetryAlt">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Heading</span>
+              <strong id="telemetryHeading">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Speed</span>
+              <strong id="telemetrySpeed">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Nearest</span>
+              <strong id="telemetryNearest">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Target</span>
+              <strong id="telemetryTarget">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Line</span>
+              <strong id="telemetryLine">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Logs</span>
+              <strong id="telemetryLogCount">0</strong>
+            </div>
+          </aside>
+
+          <!-- MAP Ở GIỮA -->
+          <div class="map-area">
+            <canvas id="courseCanvas" width="1600" height="900"></canvas>
+          </div>
+
+          <!-- SCORE BÊN PHẢI -->
+          <aside class="inside-panel score-panel">
+            <h3>Score</h3>
+
+            <div class="score-main">
+              <span id="scoreValue">100.00</span>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Cán vạch</span>
+              <strong id="lineCrossCount">0</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Sai hướng</span>
+              <strong id="wrongDirectionCount">0</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Checkpoint</span>
+              <strong id="checkpointProgress">0 / 10</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Status</span>
+              <strong id="flightStatus">STOPPED</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SIDEBAR BÊN PHẢI -->
+      <aside class="right-sidebar">
+        <div class="sidebar-block">
+          <h3>Loaded User</h3>
+
+          <div class="input-group">
+            <label>Selected Participant</label>
+            <select id="participantSelect">
+              <option value="">-- Select participant --</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>User ID</label>
+            <input id="inputUserId" type="text" value="user_A" />
+          </div>
+
+          <div class="input-group">
+            <label>User Name</label>
+            <input id="inputUserName" type="text" value="User A" />
+          </div>
+
+          <div class="telemetry-row">
+            <span>Loaded user</span>
+            <strong id="loadedUserLabel">--</strong>
+          </div>
+
+          <div class="side-button-grid">
+            <button id="btnUploadLog">Upload</button>
+            <button id="btnReplayStart">Replay</button>
+            <button id="btnReplayPause">Pause</button>
+            <button id="btnReplayReset">Replay Reset</button>
+          </div>
+
+          <input id="uploadParticipantsFile" type="file" accept=".xlsx,.xls" hidden />
+          <input id="uploadLogFile" type="file" accept=".json,.jsonl,.txt" hidden />
+        </div>
+
+        <div class="sidebar-block">
+          <h3>Violation Log</h3>
+          <div id="violationList" class="violation-list"></div>
+        </div>
+
+        <div class="sidebar-block">
+          <h3>Danh sách thí sinh</h3>
+
+          <div class="participants-box">
+            <table class="participants-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Name</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="participantsTableBody">
+                <tr>
+                  <td colspan="3">No participants imported.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NÚT DEBUG: GIỮ LẠI NHƯNG ẨN -->
+        <div class="debug-only">
+          <button id="btnExportLog">Export Log JSONL</button>
+          <button id="btnExportInput">Export RTK Input TXT</button>
+          <button id="btnExportImage">Export Report PNG</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Phần mềm giám sát sát hạch UAV</title>
+
+  <link rel="stylesheet" href="style.css?v=20260617_08" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="logo-area">
+        <div class="logo-box" id="logoBox">
+          <img src="assets/logo.png" alt="VUTC Logo" class="logo-img" />
+        </div>
+      </div>
+
+      <div class="title-area">
+        <h1>PHẦN MỀM GIÁM SÁT SÁT HẠCH</h1>
+      </div>
+    </header>
+
+    <nav class="mode-tabs">
+      <button id="btnTabExam" class="mode-tab active">Coi thi</button>
+      <button id="btnTabReplay" class="mode-tab">Xem lại dữ liệu bay</button>
+    </nav>
+
+    <main class="main-layout">
+      <section class="course-panel">
+        <div class="course-frame">
+          <aside class="inside-panel telemetry-panel">
+            <h3>Telemetry</h3>
+
+            <div class="telemetry-row">
+              <span>X</span>
+              <strong id="telemetryX">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Y</span>
+              <strong id="telemetryY">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Độ cao</span>
+              <strong id="telemetryAlt">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Góc quay</span>
+              <strong id="telemetryHeading">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Tốc độ dọc</span>
+              <strong id="telemetrySpeed">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Tốc độ ngang</span>
+              <strong id="telemetryHorizontalSpeed">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Điểm gần nhất</span>
+              <strong id="telemetryNearest">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Mục tiêu</span>
+              <strong id="telemetryTarget">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Trạng thái</span>
+              <strong id="telemetryLine">--</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Số dữ liệu</span>
+              <strong id="telemetryLogCount">0</strong>
+            </div>
+
+            <div class="wind-rule-box">
+              <div class="wind-rule-item">
+                <div class="wind-title-line">
+                  <img src="assets/windicon.gif?v=1" alt="Wind Icon" class="wind-icon" />
+                  <label for="windSpeedInput">TỐC ĐỘ GIÓ</label>
+                </div>
+
+                <div class="wind-input-line">
+                  <input
+                    id="windSpeedInput"
+                    class="mini-number-input"
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    placeholder="--"
+                  />
+                  <span>m/s</span>
+                </div>
+              </div>
+
+              <div class="wind-rule-item">
+                <label>Cho phép sai lệch</label>
+                <strong id="windAllowanceText">--%</strong>
+              </div>
+            </div>
+
+            <div class="mqtt-log-box">
+              <div class="mqtt-log-header">
+                <h3>MQTT Telemetry</h3>
+                <span id="mqttStatus">OFFLINE</span>
+              </div>
+
+              <div class="mqtt-log-grid">
+                <div><span>Device</span><strong id="mqttDeviceId">--</strong></div>
+                <div><span>Time</span><strong id="mqttTimestamp">--</strong></div>
+                <div><span>Lat</span><strong id="mqttLatitude">--</strong></div>
+                <div><span>Lon</span><strong id="mqttLongitude">--</strong></div>
+                <div><span>Alt</span><strong id="mqttAltitude">--</strong></div>
+                <div><span>Yaw</span><strong id="mqttYaw">--</strong></div>
+                <div><span>RTK</span><strong id="mqttRtk">--</strong></div>
+                <div><span>Sats</span><strong id="mqttSatellites">--</strong></div>
+                <div><span>HDOP</span><strong id="mqttHdop">--</strong></div>
+              </div>
+
+              <div id="mqttRawLog" class="mqtt-raw-log"></div>
+            </div>
+          </aside>
+
+          <div class="map-area">
+            <canvas id="courseCanvas" width="1600" height="1132"></canvas>
+          </div>
+
+          <aside class="inside-panel score-panel">
+            <h3>ĐIỂM SỐ</h3>
+
+            <div class="score-main">
+              <span id="scoreValue">100.00</span>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Cán vạch</span>
+              <strong id="lineCrossCount">0</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Sai hướng</span>
+              <strong id="wrongDirectionCount">0</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Điểm đến</span>
+              <strong id="checkpointProgress">0 / 9</strong>
+            </div>
+
+            <div class="telemetry-row">
+              <span>Trạng thái</span>
+              <strong id="flightStatus">DỪNG</strong>
+            </div>
+
+            <div class="altitude-monitor">
+              <h3>Độ cao</h3>
+
+              <div class="altitude-gauge">
+                <div class="altitude-safe-zone"></div>
+                <div id="altitudeTargetMarker" class="altitude-target-marker"></div>
+                <div id="altitudeMarker" class="altitude-marker"></div>
+              </div>
+
+              <div class="altitude-info">
+                <div class="telemetry-row">
+                  <span>Hiện tại</span>
+                  <strong id="altitudeCurrent">0.00 m</strong>
+                </div>
+
+                <div class="telemetry-row">
+                  <span>Cho phép</span>
+                  <strong id="altitudeAllowed">3-10 m</strong>
+                </div>
+
+                <div class="telemetry-row">
+                  <span>Yêu cầu</span>
+                  <strong id="altitudeTargetText">--</strong>
+                </div>
+
+                <div class="telemetry-row">
+                  <span>Thời gian vi phạm</span>
+                  <strong id="altitudeViolationTimer">0.00 / 5.00s</strong>
+                </div>
+
+                <div class="telemetry-row">
+                  <span>Hiệu lệnh</span>
+                  <strong id="altitudeRuleStatus">CHỜ</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <aside class="right-sidebar">
+        <div class="sidebar-block">
+          <h3>Thí sinh</h3>
+
+          <div class="input-group">
+            <label>Chọn thí sinh</label>
+            <select id="participantSelect">
+              <option value="">-- Chọn thí sinh --</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Mã định danh</label>
+            <input id="inputUserId" type="text" value="user_A" />
+          </div>
+
+          <div class="input-group">
+            <label>Tên thí sinh</label>
+            <input id="inputUserName" type="text" value="User A" />
+          </div>
+
+          <div class="input-group">
+            <label>Loại phiên bay</label>
+            <select id="inputSessionType">
+              <option value="EXAM">Thi thật</option>
+              <option value="PRACTICE">Luyện tập</option>
+            </select>
+          </div>
+
+          <div class="telemetry-row">
+            <span>Thí sinh</span>
+            <strong id="loadedUserLabel">--</strong>
+          </div>
+
+          <div class="telemetry-row">
+            <span>Trạng thái dữ liệu</span>
+            <strong id="dbStatus">NGOẠI TUYẾN</strong>
+          </div>
+        </div>
+
+        <section id="examTabContent" class="tab-content is-visible">
+          <div class="sidebar-block">
+            <h3>Coi thi</h3>
+
+            <div class="side-button-grid">
+              <button id="btnStart">Bắt đầu</button>
+              <button id="btnFinish">Hoàn thành</button>
+              <button id="btnReset">Bắt đầu lại</button>
+              <button id="btnImportParticipants">Nhập danh sách thí sinh</button>
+              <button id="btnExportSession">Xuất dữ liệu bay</button>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <h3>Danh sách thí sinh</h3>
+
+            <div class="participants-box">
+              <table class="participants-table">
+                <thead>
+                  <tr>
+                    <th>Mã định danh</th>
+                    <th>Tên</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+
+                <tbody id="participantsTableBody">
+                  <tr>
+                    <td colspan="3">Chưa có dữ liệu thí sinh</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="replayTabContent" class="tab-content">
+          <div class="sidebar-block">
+            <h3>Xem lại dữ liệu bay</h3>
+
+            <div class="side-button-grid">
+              <button id="btnUploadLog">Nhập dữ liệu bay</button>
+              <button id="btnReplayStart">Xem lại</button>
+              <button id="btnReplayPause">Tạm dừng</button>
+              <button id="btnReplayReset">Đặt lại</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="sidebar-block">
+          <h3>Lỗi vi phạm</h3>
+          <div id="violationList" class="violation-list"></div>
+        </div>
+
+        <input id="uploadParticipantsFile" type="file" accept=".xlsx,.xls" hidden />
+        <input id="uploadLogFile" type="file" accept=".json,.jsonl,.txt" hidden />
+
+        <div class="debug-only">
+          <button id="btnExportLog">Export Log JSONL</button>
+          <button id="btnExportInput">Export RTK Input TXT</button>
+          <button id="btnExportImage">Export Report PNG</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

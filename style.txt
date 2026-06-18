@@ -1,0 +1,553 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #f9fafb;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.topbar p {
+  margin: 6px 0 0 0;
+  color: #94a3b8;
+}
+
+.status-badge {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #334155;
+  color: #e2e8f0;
+  font-weight: bold;
+  font-family: Consolas, monospace;
+}
+
+.status-badge.running {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+.status-badge.finished {
+  background: #78350f;
+  color: #fde68a;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  overflow: auto;
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+#courseCanvas {
+  display: block;
+  background: #020617;
+  border-radius: 8px;
+}
+
+.panel {
+  background: #1e293b;
+  border-left: 1px solid #334155;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.panel h2 {
+  margin: 0 0 16px 0;
+}
+
+.section {
+  margin-top: 22px;
+}
+
+.section h3 {
+  margin: 0 0 12px 0;
+  color: #e2e8f0;
+  font-size: 16px;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.key-list {
+  display: grid;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 54px;
+  padding: 4px 8px;
+  margin-right: 8px;
+  border-radius: 6px;
+  background: #0f172a;
+  border: 1px solid #475569;
+  color: #ffffff;
+  font-family: Consolas, monospace;
+  text-align: center;
+}
+
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.telemetry-row span {
+  color: #94a3b8;
+}
+
+.telemetry-row strong {
+  color: #ffffff;
+  font-family: Consolas, monospace;
+  text-align: right;
+}
+
+.score-box {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#scoreValue {
+  font-size: 36px;
+  font-weight: bold;
+  color: #22c55e;
+  font-family: Consolas, monospace;
+}
+
+.score-box span {
+  color: #94a3b8;
+}
+
+.violation-list {
+  display: grid;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.violation-item {
+  padding: 8px;
+  border-radius: 6px;
+  background: #0f172a;
+  border-left: 4px solid #ef4444;
+}
+
+.violation-time {
+  font-family: Consolas, monospace;
+  color: #facc15;
+}
+
+.violation-type {
+  font-weight: bold;
+  color: #f87171;
+}
+
+.input-group {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.input-group label {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: Consolas, monospace;
+}
+
+.input-group input:focus {
+  outline: 2px solid #2563eb;
+}
+
+.debug-only {
+  display: none;
+}
+
+select {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: Consolas, monospace;
+}
+
+.participants-box {
+  margin-top: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.participants-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.participants-table th {
+  position: sticky;
+  top: 0;
+  background: #0f172a;
+  color: #cbd5e1;
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #334155;
+}
+
+.participants-table td {
+  padding: 8px;
+  border-bottom: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+.participants-table tr.completed-row td {
+  background: rgba(22, 101, 52, 0.22);
+}
+
+.status-completed {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #facc15;
+  font-weight: bold;
+}
+
+/* =========================
+   NEW LAYOUT OVERRIDE
+========================= */
+
+.app-shell {
+  min-height: 100vh;
+  padding: 14px;
+  background: #081226;
+  color: #ffffff;
+}
+
+.top-header {
+  display: grid;
+  grid-template-columns: 130px 1fr auto auto;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.logo-box {
+  width: 110px;
+  height: 68px;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  background: #0f1b31;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+.logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.title-area h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 16px;
+}
+
+.course-frame {
+  position: relative;
+  min-height: 760px;
+  border: 2px solid #334155;
+  border-radius: 12px;
+  background: #0a1326;
+  overflow: hidden;
+  padding: 18px 190px;
+}
+
+.map-area {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#courseCanvas {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  background: #020617;
+  border-radius: 8px;
+  display: block;
+}
+
+.inside-panel {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  width: 180px;
+  background: rgba(8, 18, 38, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  padding: 14px;
+  overflow-y: auto;
+  backdrop-filter: blur(2px);
+}
+.telemetry-panel {
+  left: 12px;
+}
+
+.score-panel {
+  right: 12px;
+}
+
+.inside-panel h3,
+.sidebar-block h3 {
+  margin: 0 0 12px 0;
+  font-size: 17px;
+}
+
+.score-main {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.score-main span {
+  font-size: 40px;
+  font-weight: 800;
+  color: #22c55e;
+  display: inline-block;
+  line-height: 1.1;
+}
+
+.right-sidebar {
+  display: grid;
+  gap: 14px;
+}
+
+.sidebar-block {
+  background: #152338;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.side-button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.telemetry-row span {
+  color: #9fb0c9;
+  flex: 1;
+  min-width: 0;
+}
+
+.telemetry-row strong {
+  color: #ffffff;
+  font-family: Consolas, monospace;
+  text-align: right;
+  flex: 0 0 auto;
+  max-width: 90px;
+  word-break: break-word;
+}
+
+.input-group {
+  margin-bottom: 10px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.input-group input,
+.input-group select,
+select {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.violation-list {
+  max-height: 230px;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.participants-box {
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.participants-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.participants-table th {
+  position: sticky;
+  top: 0;
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 8px;
+  text-align: left;
+}
+
+.participants-table td {
+  padding: 8px;
+  border-bottom: 1px solid #334155;
+}
+
+.completed-row td {
+  background: rgba(22, 101, 52, 0.22);
+}
+
+.status-completed {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #facc15;
+  font-weight: bold;
+}
+
+.debug-only {
+  display: none;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: #2f66e0;
+  color: white;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 96px;
+}
+
+.top-center-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.top-right-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+button:hover {
+  background: #2454bd;
+}

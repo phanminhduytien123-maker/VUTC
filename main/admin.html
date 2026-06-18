@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>VUTC Database Management</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="logo-area">
+        <div class="logo-box">
+          <span>LOGO</span>
+        </div>
+      </div>
+
+      <div class="title-area">
+        <h1>VUTC DATABASE MANAGEMENT</h1>
+      </div>
+    </header>
+
+    <main class="admin-layout">
+      <section class="sidebar-block">
+        <h3>Import thí sinh từ Excel</h3>
+
+        <p class="hint-text">
+          Cột yêu cầu: user_id, participant_name, phone, participant_type
+        </p>
+
+        <div class="side-button-grid">
+          <button id="btnImportExcelDb">Import Excel</button>
+          <button id="btnRefreshDb">Refresh DB</button>
+        </div>
+
+        <input id="inputExcelDb" type="file" accept=".xlsx,.xls" hidden />
+      </section>
+
+      <section class="admin-stat-grid">
+        <div class="stat-card">
+          <span>Total Participants</span>
+          <strong id="statParticipants">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Total Sessions</span>
+          <strong id="statSessions">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Exam</span>
+          <strong id="statExam">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Practice</span>
+          <strong id="statPractice">0</strong>
+        </div>
+      </section>
+
+      <section class="sidebar-block">
+        <h3>Danh sách thí sinh</h3>
+
+        <div class="admin-filter-row">
+          <input id="searchParticipant" type="text" placeholder="Tìm user_id, tên, số điện thoại..." />
+        </div>
+
+        <div class="participants-box admin-table-box">
+          <table class="participants-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Tên</th>
+                <th>Số điện thoại</th>
+                <th>Loại thí sinh</th>
+                <th>Exam</th>
+                <th>Practice</th>
+                <th>Dữ liệu bay</th>
+              </tr>
+            </thead>
+
+            <tbody id="adminParticipantsBody">
+              <tr>
+                <td colspan="7">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sidebar-block">
+        <h3 id="selectedParticipantTitle">Dữ liệu bay của thí sinh</h3>
+
+        <div class="participants-box admin-table-box">
+          <table class="participants-table">
+            <thead>
+              <tr>
+                <th>Session ID</th>
+                <th>Loại</th>
+                <th>Bắt đầu</th>
+                <th>Kết thúc</th>
+                <th>Điểm</th>
+                <th>Trạng thái</th>
+                <th>Xem</th>
+              </tr>
+            </thead>
+
+            <tbody id="adminSessionsBody">
+              <tr>
+                <td colspan="7">Chọn một thí sinh để xem dữ liệu bay.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sidebar-block">
+        <h3>Chi tiết session</h3>
+
+        <div id="sessionDetailBox" class="session-detail-box">
+          Chưa chọn session.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
